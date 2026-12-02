@@ -11,9 +11,13 @@ n_sims = 100
 mag_min = 4.0
 
 ### Optional parameters (param: default values)
+# poisson or negbinom
 distribution = poisson
 
 #### Additional parameters to create pymock variants
+# Length (days) of the window used for the recent seismicity rate
 lookback_days = 1
+# Completeness magnitude. The input catalog must reach down to it
 mag_compl = 2.0
+# Use events above mag_compl (instead of mag_min) for the recent seismicity
 apply_mc_to_lambda = False

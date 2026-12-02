@@ -1,6 +1,8 @@
 import numpy
 import os
+import tempfile
 import unittest
+import warnings
 from pymock import libs
 from datetime import datetime
 
@@ -30,6 +32,28 @@ class TestMain(unittest.TestCase):
         assert numpy.isclose(catalog[3211][4], 10.0)
         assert catalog[3211][5] == -1
         assert catalog[3211][6] == 1827439
+
+    def test_args_bool(self):
+        path = os.path.join(tempfile.mkdtemp(), "args.txt")
+        with open(path, "w") as f_:
+            f_.write("# comment\nstart_date = 2018-07-02T00:00:00\napply_mc_to_lambda = False\n")
+        args = libs.read_args(path)
+        assert args["apply_mc_to_lambda"] is False
+        with open(path, "w") as f_:
+            f_.write("apply_mc_to_lookback = True\nlookback_days = 1.5\n")
+        args = libs.read_args(path)
+        assert args["apply_mc_to_lambda"] is True
+        assert args["lookback_days"] == 1.5
+
+    def test_args_unknown(self):
+        path = os.path.join(tempfile.mkdtemp(), "args.txt")
+        with open(path, "w") as f_:
+            f_.write("mag_complete = 3.0\nforce = True\n")
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+            args = libs.read_args(path)
+        assert args == {}
+        assert len(w) == 1 and "mag_complete" in str(w[0].message)
 
 
 if __name__ == '__main__':
