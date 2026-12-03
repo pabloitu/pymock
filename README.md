@@ -46,8 +46,8 @@ pymock input/args.txt forecasts
 ```
 
 `args.txt` is the file where the arguments (dates, seed, mag_min, etc.) are set, and
-`forecasts` the folder where the forecast is written. Both default to the repository's
-`input/args.txt` and `forecasts/`.
+`forecasts` the folder where the forecast is written. They default to the repository's
+`input/args.txt` and to `forecasts/` in the working directory.
 
 ### Docker
 
@@ -64,4 +64,5 @@ are mounted at run time:
 docker run --rm -u $(id -u):$(id -g) -v $PWD/input:/app/input -v $PWD/forecasts:/app/forecasts pymock
 ```
 
-This is how floatCSEP runs the model with `build: docker`.
+floatCSEP runs the model as `pymock {args_path}` from the model folder (or from `/app` in
+Docker), so the forecast is written to the model's `forecasts/` folder.

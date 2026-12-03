@@ -14,7 +14,7 @@ def default_args_path():
 
 
 def default_forecast_folder():
-    return Path(pymock.__file__).parent.parent / "forecasts"
+    return Path.cwd() / "forecasts"
 
 
 def main(arg_path: str = None, folder: str = None, verbose: bool = False) -> None:
@@ -28,7 +28,7 @@ def main(arg_path: str = None, folder: str = None, verbose: bool = False) -> Non
 
     Args:
         arg_path: Path to the input arguments file. Defaults to ``input/args.txt``
-        folder: Path to save the forecast. Defaults to ``forecasts``
+        folder: Path to save the forecast. Defaults to ``forecasts`` in the working directory
         verbose: Print the model parameters
     """
     if arg_path is None:
